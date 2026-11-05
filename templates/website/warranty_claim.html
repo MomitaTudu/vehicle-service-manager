@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Warranty claim | Vehicle Service Manager{% endblock %}
+
+{% block hero_content %}
+  <p class="contact-eyebrow">Customer care</p>
+  <h1>30-day service warranty</h1>
+  <p class="lead">Tell us about an issue with your completed service and our team will review it.</p>
+{% endblock %}
+
+{% block content %}
+<main class="container section warranty-claim-page">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+  {% endfor %}
+
+  <section class="warranty-booking-card" aria-labelledby="warranty-booking-title">
+    <div>
+      <span class="warranty-card-kicker">COMPLETED SERVICE</span>
+      <h2 id="warranty-booking-title">{{ booking.service.name }}</h2>
+      <p class="mb-1">{{ booking.vehicle_model }} · {{ booking.vehicle_number }}</p>
+      <p class="mb-0 text-muted">{% if booking.city %}{{ booking.get_city_display }} · {% endif %}Completed {{ booking.completed_at|date:"d M Y" }}</p>
+    </div>
+    {% if booking.warranty_expires_at %}
+      <div class="warranty-expiry">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Warranty through <strong>{{ booking.warranty_expires_at|date:"d M Y" }}</strong></span>
+      </div>
+    {% endif %}
+  </section>
+
+  {% if claim %}
+    <section class="warranty-claim-card" aria-labelledby="warranty-claim-title">
+      <div class="warranty-claim-heading">
+        <div>
+          <span class="warranty-card-kicker">CLAIM #{{ claim.pk }}</span>
+          <h2 id="warranty-claim-title">Your claim</h2>
+        </div>
+        <span class="badge
+          {% if claim.status == 'approved' or claim.status == 'resolved' %}text-bg-success
+          {% elif claim.status == 'rejected' %}text-bg-danger
+          {% elif claim.status == 'in_review' %}text-bg-primary
+          {% else %}text-bg-warning{% endif %}">{{ claim.get_status_display }}</span>
+      </div>
+      <p class="text-muted small">Submitted {{ claim.created_at|date:"d M Y, g:i A" }}</p>
+      <h3>Issue described</h3>
+      <p class="warranty-claim-description">{{ claim.description }}</p>
+      {% if claim.staff_response %}
+        <div class="warranty-staff-response">
+          <h3>Team response</h3>
+          <p class="mb-0">{{ claim.staff_response }}</p>
+        </div>
+      {% else %}
+        <p class="mb-0 text-muted">Our team will review your request and update its status here.</p>
+      {% endif %}
+    </section>
+  {% else %}
+    <section class="warranty-claim-card" aria-labelledby="warranty-claim-title">
+      <span class="warranty-card-kicker">WARRANTY SUPPORT</span>
+      <h2 id="warranty-claim-title">What issue are you experiencing?</h2>
+      <p class="text-muted">Describe the problem and when you first noticed it. A team member will review your claim and follow up.</p>
+      <form method="post" class="warranty-claim-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <label class="form-label" for="{{ form.description.id_for_label }}">Issue details</label>
+        {{ form.description }}
+        {% for error in form.description.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+        <div class="form-text mb-3">Please provide at least 10 characters (up to 2,000).</div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="submit" class="btn btn-accent">Submit warranty claim</button>
+          <a class="btn btn-outline-secondary" href="{% url 'website:dashboard' %}">Back to my bookings</a>
+        </div>
+      </form>
+    </section>
+  {% endif %}
+</main>
+{% endblock %}

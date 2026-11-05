@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block hero_content %}
+  <div class="row align-items-center g-4 services-hero-layout">
+    <div class="col-lg-7">
+      <p class="contact-eyebrow">Service catalogue</p>
+      <h1>Reliable care for every ride.</h1>
+      <p class="lead">Explore services and starting prices for your vehicle. We confirm the final price after inspection, before any work begins.</p>
+      <a class="btn btn-accent btn-lg" href="#services">
+        Browse services <i class="bi bi-arrow-down-right ms-1" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="col-lg-5">
+      <aside class="services-hero-card" aria-label="Service benefits">
+        <p class="services-hero-card-label">The Service Manager promise</p>
+        <h2>Car care, made simple.</h2>
+        <ul>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Free pickup and drop</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>30-day service warranty</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Clear estimate before repairs</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+{% endblock hero_content %}
+
+{% block content %}
+<main class="services-page">
+  <section class="container vehicle-category-section services-category-section" aria-labelledby="vehicle-category-heading">
+    <div class="services-section-heading">
+      <div>
+        <p class="contact-eyebrow mb-1">Start with your vehicle</p>
+        <h2 id="vehicle-category-heading">What do you drive?</h2>
+      </div>
+      <span>Choose a category to explore available services</span>
+    </div>
+    <div class="row g-3">
+      {% for t in vehicle_types %}
+        <div class="col-6 col-lg-3">
+          <a class="vehicle-category-card" href="#{{ t.anchor }}">
+            <span class="vehicle-category-icon" aria-hidden="true">
+              {% if t.name|lower == "car" %}
+                <i class="bi bi-car-front-fill"></i>
+              {% elif t.name|lower == "bike" %}
+                <i class="bi bi-bicycle"></i>
+              {% elif t.name|lower == "truck" %}
+                <i class="bi bi-truck"></i>
+              {% else %}
+                <i class="bi bi-taxi-front-fill"></i>
+              {% endif %}
+            </span>
+            <span class="vehicle-category-copy">
+              <strong>{{ t.name }}</strong>
+              <small>Explore services <i class="bi bi-arrow-up-right" aria-hidden="true"></i></small>
+            </span>
+            <i class="bi bi-chevron-right vehicle-category-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="services" class="container services-catalog" aria-labelledby="services-heading">
+    <div class="services-section-heading services-catalog-heading">
+      <div>
+        <p class="contact-eyebrow mb-1">Transparent starting prices</p>
+        <h2 id="services-heading">Services and prices</h2>
+      </div>
+      <p>Final pricing is confirmed after inspection and before repair work begins.</p>
+    </div>
+
+    {% for t in vehicle_types %}
+      <section id="{{ t.anchor }}" class="services-vehicle-section" aria-labelledby="{{ t.anchor }}-heading">
+        <div class="services-vehicle-heading">
+          <h3 id="{{ t.anchor }}-heading">{{ t.name }} services</h3>
+          <span>{{ t.services.count }} available</span>
+        </div>
+        <div class="row g-3">
+          {% for s in t.services.all %}
+            <div class="col-md-6 col-lg-4">
+              <article class="service-card h-100">
+                <span class="service-card-icon" aria-hidden="true"><i class="bi bi-wrench-adjustable"></i></span>
+                <p class="service-card-type">{{ t.name }} care</p>
+                <h4>{{ s.name }}</h4>
+                <p class="service-card-description">{{ s.description|default:"Ask our team for details." }}</p>
+                <div class="service-card-details">
+                  <div>
+                    <span class="service-card-label">Starting at</span>
+                    <strong>₹{{ s.starting_price|floatformat:"0g" }}</strong>
+                  </div>
+                  <span class="service-card-duration"><i class="bi bi-clock" aria-hidden="true"></i> {{ s.duration_hours }} hr{{ s.duration_hours|pluralize }}</span>
+                </div>
+                {% if user.is_authenticated %}
+                  <a class="service-card-action" href="{% url 'website:booking' %}?service={{ s.id }}">
+                    Book this service <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                {% else %}
+                  <button class="service-card-action" type="button" data-bs-toggle="modal" data-bs-target="#loginModal"
+                          data-login-next="{% url 'website:booking' %}?service={{ s.id }}">
+                    Book this service <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                {% endif %}
+              </article>
+            </div>
+          {% empty %}
+            <div class="col-12">
+              <p class="services-empty-state">No services are available for this vehicle yet.</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </section>
+
+  <section id="callback" class="container services-help" aria-labelledby="service-help-heading">
+    <div class="services-help-card">
+      <div>
+        <p class="contact-eyebrow mb-1">We're here to help</p>
+        <h2 id="service-help-heading">Not sure what your vehicle needs?</h2>
+        <p>Tell us what’s going on and our team will help you find the right service.</p>
+      </div>
+      <div class="services-help-actions">
+        <a class="btn btn-accent" href="{% url 'website:booking' %}">Book a service</a>
+        <a class="btn btn-outline-light" href="{% url 'website:contact_us' %}">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

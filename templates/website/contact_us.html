@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block hero_content %}
+
+        <div class="row align-items-center g-5 contact-hero-row">
+          <div class="col-lg-7">
+            <p class="contact-eyebrow">Service Manager · Contact</p>
+            <h1>Let’s keep you moving.</h1>
+            <p class="lead">Questions about a repair, service or booking? Our team is ready to help you find the right next step.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="contact-hero-actions">
+              <a class="contact-action-button" href="tel:+919000000000">
+                <span class="contact-action-icon"><i class="bi bi-telephone-fill" aria-hidden="true"></i></span>
+                <span class="contact-action-copy"><strong>Call our team</strong></span>
+                <i class="bi bi-arrow-up-right contact-action-arrow" aria-hidden="true"></i>
+              </a>
+              <a class="contact-action-button" href="mailto:care@vehicleservicemanager.example">
+                <span class="contact-action-icon"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span>
+                <span class="contact-action-copy"><strong>Email us</strong></span>
+                <i class="bi bi-arrow-up-right contact-action-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+{% endblock hero_content %}
+
+
+{% block content %}
+
+  <main>
+    <section class="container section contact-form-section" aria-labelledby="message-heading">
+      <div class="contact-form-card">
+        <div class="contact-form-heading">
+          <span class="contact-form-heading-icon" aria-hidden="true"><i class="bi bi-chat-square-text"></i></span>
+          <div>
+            <p class="contact-eyebrow mb-1">We’re listening</p>
+            <h2 id="message-heading">Send us a message</h2>
+            <p>Fill in the form and tell us how we can help.</p>
+          </div>
+        </div>
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+        {% endfor %}
+        <form method="post" class="contact-form">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.name.id_for_label }}">Name</label>
+              {{ form.name }}
+              {% for error in form.name.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.email.id_for_label }}">Email</label>
+              {{ form.email }}
+              {% for error in form.email.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="{{ form.subject.id_for_label }}">Subject</label>
+              {{ form.subject }}
+              {% for error in form.subject.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="{{ form.message.id_for_label }}">Message</label>
+              {{ form.message }}
+              {% for error in form.message.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+          </div>
+          <button class="btn btn-accent contact-submit" type="submit">
+            Send message <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="follow-heading">
+      <div class="container section">
+        <div class="social-section-heading text-center">
+          <p class="contact-eyebrow mb-1">Stay connected</p>
+          <h2 id="follow-heading">Follow us</h2>
+          <p class="sub mx-auto">Get vehicle-care tips, service updates and a closer look at what we do.</p>
+        </div>
+        <div class="social-icons" role="group" aria-label="Social media">
+          <a class="social-icon social-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook homepage">
+            <i class="bi bi-facebook" aria-hidden="true"></i>
+          </a>
+          <a class="social-icon social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram homepage">
+            <i class="bi bi-instagram" aria-hidden="true"></i>
+          </a>
+          <a class="social-icon social-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube homepage">
+            <i class="bi bi-youtube" aria-hidden="true"></i>
+          </a>
+          <a class="social-icon social-x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X homepage">
+            <i class="bi bi-twitter-x" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{% endblock %}

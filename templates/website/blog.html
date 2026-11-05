@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block hero_content %}
+
+        <div class="row align-items-center g-4 blog-hero-layout">
+          <div class="col-lg-7">
+            <p class="contact-eyebrow">The Service Manager blog</p>
+            <h1>Practical advice for every journey.</h1>
+            <p class="lead">Straightforward vehicle-care tips to help you understand maintenance, spot common warning signs and feel confident when booking a service.</p>
+            <a class="btn btn-accent btn-lg" href="#latest-articles-heading">Explore the guides <i class="bi bi-arrow-down-right ms-1" aria-hidden="true"></i></a>
+          </div>
+          <div class="col-lg-5">
+            <aside class="blog-hero-card" aria-label="Vehicle care reminder">
+              <span class="blog-hero-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+              <p class="blog-hero-label">A little know-how goes a long way</p>
+              <h2>Make your next service a more confident one.</h2>
+              <a href="#prepare-for-service">Get ready for your visit <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </aside>
+          </div>
+        </div>
+
+{% endblock hero_content %}
+
+
+{% block content %}
+
+  <main>
+    <section class="container section blog-guides" aria-labelledby="latest-articles-heading">
+      <div class="blog-section-heading">
+        <div>
+          <p class="contact-eyebrow mb-1">Advice you can use</p>
+          <h2 id="latest-articles-heading">Vehicle care guides</h2>
+        </div>
+        <p>Helpful starting points for looking after your vehicle. Follow the manufacturer’s manual for model-specific instructions.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <article class="blog-guide-card h-100">
+            <span class="blog-guide-icon blog-guide-icon-maintenance"><i class="bi bi-exclamation-circle" aria-hidden="true"></i></span>
+            <span class="blog-guide-category">Maintenance</span>
+            <h3>Small signs your vehicle may need attention</h3>
+            <p>Learn what to do when you notice unusual sounds, warning lights or changes in how your vehicle feels.</p>
+            <a href="#warning-signs">Read guide <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="blog-guide-card h-100">
+            <span class="blog-guide-icon blog-guide-icon-planning"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+            <span class="blog-guide-category">Planning</span>
+            <h3>How to prepare for a vehicle service</h3>
+            <p>A few details to gather before booking can make it easier to explain a concern and plan your visit.</p>
+            <a href="#prepare-for-service">Read guide <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="blog-guide-card h-100">
+            <span class="blog-guide-icon blog-guide-icon-records"><i class="bi bi-journal-check" aria-hidden="true"></i></span>
+            <span class="blog-guide-category">Service records</span>
+            <h3>Why keeping service records matters</h3>
+            <p>Understand how a simple maintenance history can help you keep track of completed work and upcoming checks.</p>
+            <a href="#service-records">Read guide <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-article-band" aria-label="Vehicle care articles">
+      <div class="container section blog-article-list">
+        <article id="warning-signs" class="blog-article-card">
+          <div class="blog-article-number">01</div>
+          <div class="blog-article-content">
+          <span class="blog-guide-category">Maintenance</span>
+          <h2>Small signs your vehicle may need attention</h2>
+          <p>A new sound, a dashboard warning light, vibration, or a change in braking or steering can be a reason to arrange an inspection. These signs can have different causes, so avoid guessing at a repair based on the symptom alone.</p>
+          <p>Note when the issue started, what you were doing when it happened, and whether it happens consistently. If a warning indicates an immediate safety concern, stop in a safe place and seek qualified assistance rather than continuing to drive.</p>
+          <a class="blog-back-link" href="#latest-articles-heading"><i class="bi bi-arrow-up-left" aria-hidden="true"></i> Back to guides</a>
+          </div>
+        </article>
+
+        <article id="prepare-for-service" class="blog-article-card">
+          <div class="blog-article-number">02</div>
+          <div class="blog-article-content">
+          <span class="blog-guide-category">Planning</span>
+          <h2>How to prepare for a vehicle service</h2>
+          <p>Before booking, check your vehicle’s service history and make a short list of concerns. Include when each issue occurs, any warning lights you have seen, and recent changes in performance.</p>
+          <p>Have your vehicle details and preferred appointment time ready. When a repair is recommended, ask what the inspection found, which work is essential, and what the estimated cost includes before authorizing it.</p>
+          <a class="blog-back-link" href="#latest-articles-heading"><i class="bi bi-arrow-up-left" aria-hidden="true"></i> Back to guides</a>
+          </div>
+        </article>
+
+        <article id="service-records" class="blog-article-card">
+          <div class="blog-article-number">03</div>
+          <div class="blog-article-content">
+          <span class="blog-guide-category">Service records</span>
+          <h2>Why keeping service records matters</h2>
+          <p>Keep invoices, inspection notes and details of parts or fluids used in one place. A clear record helps you see what has already been done and gives a service advisor useful context for future visits.</p>
+          <p>After each service, note the date, odometer reading and any recommended follow-up. Use the maintenance schedule in your owner’s manual as the guide for your specific vehicle.</p>
+          <a class="blog-back-link" href="#latest-articles-heading"><i class="bi bi-arrow-up-left" aria-hidden="true"></i> Back to guides</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="blog-cta-heading">
+      <div class="cta">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h2 id="blog-cta-heading">Ready to put your vehicle first?</h2>
+            <p class="mb-0">Explore available services or book a convenient time with our team.</p>
+          </div>
+          <div class="col-lg-5 d-flex flex-wrap gap-2">
+            {% if user.is_authenticated %}
+              <a class="btn btn-accent" href="{% url 'website:booking' %}">Book a service</a>
+            {% else %}
+              <button type="button" class="btn btn-accent"
+                      data-bs-toggle="modal" data-bs-target="#loginModal"
+                      data-login-next="{% url 'website:booking' %}">Book a service</button>
+            {% endif %}
+            <a class="btn btn-outline-light" href="{% url 'website:services' %}">View services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{% endblock %}

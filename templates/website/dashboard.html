@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}My bookings | Vehicle Service Manager{% endblock %}
+
+{% block hero_content %}
+  <p class="contact-eyebrow">Dashboard</p>
+  <h1>Welcome, {{ user.full_name|default:user.email }}</h1>
+  <p class="lead">Track your service bookings in one place.</p>
+{% endblock %}
+
+{% block content %}
+<main class="container section customer-bookings-page">
+
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+  {% endfor %}
+
+  <div class="row g-3 mb-4 text-center customer-booking-stats">
+    <div class="col-4"><div class="customer-booking-stat"><b>{{ total }}</b><div>Total bookings</div></div></div>
+    <div class="col-4"><div class="customer-booking-stat customer-booking-stat-active"><b>{{ active }}</b><div>Active</div></div></div>
+    <div class="col-4"><div class="customer-booking-stat customer-booking-stat-completed"><b>{{ completed }}</b><div>Completed</div></div></div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3 customer-booking-filters">
+    <a class="btn btn-sm {% if not current %}btn-dark{% else %}btn-outline-dark{% endif %}" href="{% url 'website:dashboard' %}">All</a>
+    {% for value, label in statuses %}
+      <a class="btn btn-sm {% if current == value %}btn-dark{% else %}btn-outline-dark{% endif %}"
+         href="?status={{ value }}">{{ label }}</a>
+    {% endfor %}
+    <a class="btn btn-sm btn-accent ms-auto" href="{% url 'website:booking' %}">+ New booking</a>
+  </div>
+
+  <div class="table-responsive customer-booking-table-wrap">
+    <table class="table align-middle customer-booking-table">
+      <thead>
+        <tr><th>Service</th><th>Vehicle</th><th>City</th><th>Date</th><th>Time</th><th>Status</th><th>Payment</th><th>Feedback</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for b in bookings %}
+        <tr>
+          <td><b>{{ b.service.name }}</b><br><span class="small text-muted">{{ b.service.vehicle_type }}</span></td>
+          <td>{{ b.vehicle_number }}<br><span class="small text-muted">{{ b.vehicle_model }}</span></td>
+          <td>{{ b.city|default:"—" }}</td>
+          <td>{{ b.service_date|date:"d M Y" }}</td>
+          <td>{{ b.time_slot }}</td>
+          <td>
+            <span class="badge
+              {% if b.status == 'completed' %}text-bg-success
+              {% elif b.status == 'cancelled' %}text-bg-danger
+              {% elif b.status == 'pending' %}text-bg-warning
+              {% else %}text-bg-primary{% endif %}">{{ b.get_status_display }}</span>
+          </td>
+          <td>
+            {% if b.status == 'completed' %}
+              {% if b.payment_status == 'paid' %}
+                <span class="badge text-bg-success">Paid by {{ b.get_payment_method_display }}</span>
+                {% if b.final_amount %}<br><span class="small">₹{{ b.final_amount|floatformat:"0g" }}</span>{% endif %}
+              {% else %}
+                <span class="badge text-bg-warning">Payment due</span>
+                {% if b.final_amount %}<br><span class="small">₹{{ b.final_amount|floatformat:"0g" }}</span>{% endif %}
+                <br><span class="small text-muted">Pay by cash or UPI at the service center.</span>
+              {% endif %}
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td class="booking-feedback">
+            {% if b.status == 'completed' %}
+              {% if b.feedback %}
+                <strong>{{ b.feedback.rating }}/5 ★</strong>
+                {% if b.feedback.comment %}<p class="small mb-0 mt-1">{{ b.feedback.comment }}</p>{% endif %}
+                <span class="small text-muted">Feedback submitted</span>
+              {% else %}
+                <form method="post" action="{% url 'website:submit_feedback' b.pk %}">
+                  {% csrf_token %}
+                  <label class="form-label small mb-1" for="rating-{{ b.pk }}">Rate your service</label>
+                  <select class="form-select form-select-sm mb-2" id="rating-{{ b.pk }}" name="rating" required>
+                    <option value="">Choose stars</option>
+                    {% for value, label in rating_choices %}
+                      <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  <label class="visually-hidden" for="feedback-{{ b.pk }}">Optional feedback</label>
+                  <textarea class="form-control form-control-sm mb-2" id="feedback-{{ b.pk }}"
+                            name="comment" rows="2" maxlength="1000"
+                            placeholder="Optional feedback"></textarea>
+                  <button class="btn btn-sm btn-primary" type="submit">Submit rating</button>
+                </form>
+              {% endif %}
+            {% else %}
+              <span class="text-muted">Available after completion</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            {% if b.warranty_claim %}
+              <a class="btn btn-sm btn-outline-primary mb-2"
+                 href="{% url 'website:warranty_claim' b.pk %}">Warranty claim: {{ b.warranty_claim.get_status_display }}</a>
+            {% elif b.warranty_is_active %}
+              <a class="btn btn-sm btn-outline-primary mb-2"
+                 href="{% url 'website:warranty_claim' b.pk %}">Claim warranty</a>
+              <br><span class="small text-muted">Until {{ b.warranty_expires_at|date:"d M Y" }}</span>
+            {% endif %}
+            {% if b.status == 'pending' or b.status == 'confirmed' %}
+              <form method="post" action="{% url 'website:cancel_booking' b.pk %}"
+                    onsubmit="return confirm('Cancel this booking?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="9" class="text-center text-muted py-4">No bookings found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock %}

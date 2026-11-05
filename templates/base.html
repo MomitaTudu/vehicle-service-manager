@@ -1,0 +1,410 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vehicle Service & repair for cars, bikes, trucks and auto rickshaw.">
+    <title>Vehicle Service Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=78">
+</head>
+<body>
+    <div class="promo">Free pickup and drop . 30-day warranty . Open every day</div>
+
+    <!-- NAVBAR -->
+    <nav class="site-nav navbar navbar-dark">
+        <div class="container">
+            <button class="site-menu-toggle" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#siteNavigation" aria-controls="siteNavigation"
+                    aria-label="Open navigation menu">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <a class="brand p-0" href="{% url 'website:home' %}">
+                <i class="bi bi-wrench-adjustable" aria-hidden="true"></i><span>Vehicle Service Manager</span>
+            </a>
+
+            <nav class="site-desktop-links" aria-label="Main navigation">
+                <a href="{% url 'website:home' %}">Home</a>
+                <a href="{% url 'website:services' %}">Services</a>
+                <a href="{% url 'website:blog' %}">Blog</a>
+                <a href="{% url 'website:about_us' %}">About Us</a>
+                <a href="{% url 'website:contact_us' %}">Contact</a>
+            </nav>
+
+            <div class="site-nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'website:booking' %}" class="btn btn-outline-light">Book a service</a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                            <i class="bi bi-person-circle" aria-hidden="true"></i>
+                            <span class="ms-1">{{ user.full_name|truncatechars:12 }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-muted">{{ user.email }}</span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'website:dashboard' %}">My bookings</a></li>
+                            <li>
+                                <form method="post" action="{% url 'accounts:logout' %}">
+                                    {% csrf_token %}
+                                    <button class="dropdown-item" type="submit">Log out</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <button type="button" class="btn btn-outline-light"
+                            data-bs-toggle="modal" data-bs-target="#loginModal"
+                            data-login-next="{% url 'website:booking' %}">Book a service</button>
+                    <button type="button" class="btn btn-accent"
+                            data-bs-toggle="modal" data-bs-target="#loginModal">Log in</button>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-start site-menu-panel" tabindex="-1" id="siteNavigation"
+         aria-labelledby="siteNavigationLabel">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title" id="siteNavigationLabel">
+                <i class="bi bi-wrench-adjustable me-2" aria-hidden="true"></i>Menu
+            </h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+            <nav class="site-menu-links" aria-label="Main navigation">
+                <a class="nav-link" href="{% url 'website:home' %}"><i class="bi bi-house-door" aria-hidden="true"></i>Home</a>
+                <a class="nav-link" href="{% url 'website:services' %}"><i class="bi bi-tools" aria-hidden="true"></i>Services</a>
+                <a class="nav-link" href="{% url 'website:blog' %}"><i class="bi bi-journal-text" aria-hidden="true"></i>Blog</a>
+                <a class="nav-link" href="{% url 'website:about_us' %}"><i class="bi bi-info-circle" aria-hidden="true"></i>About Us</a>
+                <a class="nav-link" href="{% url 'website:contact_us' %}"><i class="bi bi-chat-dots" aria-hidden="true"></i>Contact</a>
+                <span class="site-menu-account-links">
+                    <a class="nav-link" href="{% url 'website:booking' %}"><i class="bi bi-calendar2-check" aria-hidden="true"></i>Book a service</a>
+                    {% if user.is_authenticated %}
+                        <a class="nav-link" href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle" aria-hidden="true"></i>Profile</a>
+                        <a class="nav-link" href="{% url 'website:dashboard' %}"><i class="bi bi-clock-history" aria-hidden="true"></i>My bookings</a>
+                    {% else %}
+                        <a class="nav-link" href="{% url 'website:home' %}?login=1"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Log in</a>
+                    {% endif %}
+                </span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- HERO (each page fills this block) -->
+    <header>
+        <section class="hero" id="home">
+            <div class="container">
+                {% block hero_content %}{% endblock hero_content %}
+            </div>
+        </section>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    {% block content %}{% endblock %}
+
+    {# Popups are only needed for guests #}
+    {% if not user.is_authenticated %}
+
+    <!-- LOGIN POPUP -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable auth-modal-dialog">
+            <div class="modal-content auth-modal-content">
+                <div class="modal-header auth-modal-header">
+                    <div class="auth-modal-heading">
+                        <span class="auth-modal-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+                        <div>
+                            <p class="auth-eyebrow">WELCOME BACK</p>
+                            <h2 class="modal-title" id="loginModalLabel">Log in</h2>
+                            <p class="sub mb-0">Access your vehicles, bookings, and service updates.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body auth-modal-body">
+
+                    {# Filled by auth.js after a successful registration #}
+                    <div class="alert alert-success d-none" id="login-alert" role="alert"></div>
+
+                    <form id="login-form" method="post" action="{% url 'accounts:login' %}" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="">
+
+                        {# "Invalid email/mobile or password" appears here #}
+                        <div class="alert alert-danger d-none" data-error-for="__all__" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="login-identifier">Email or mobile number</label>
+                            <input class="form-control" id="login-identifier" name="identifier" type="text"
+                                   autocomplete="username" required>
+                            <div class="text-danger small mt-1" data-error-for="identifier"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="login-password">Password</label>
+                            <input class="form-control" id="login-password" name="password" type="password"
+                                   autocomplete="current-password" required>
+                            <div class="text-danger small mt-1" data-error-for="password"></div>
+                        </div>
+
+                        <button class="btn btn-accent w-100" type="submit">Log in</button>
+                    </form>
+                    
+                    <!-- Forgot password link -->
+                    <div class="auth-modal-links">
+                        <a href="#" data-switch-modal="forgotModal">Forgot your password?</a>
+                        <p class="mb-0">New here? <a href="#" data-switch-modal="registerModal">Create an account</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER POPUP -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable auth-modal-dialog auth-register-dialog">
+            <div class="modal-content auth-modal-content">
+                <div class="modal-header auth-modal-header">
+                    <div class="auth-modal-heading">
+                        <span class="auth-modal-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+                        <div>
+                            <p class="auth-eyebrow">GET STARTED</p>
+                            <h2 class="modal-title" id="registerModalLabel">Create your account</h2>
+                            <p class="sub mb-0">A simpler way to manage every service visit.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body auth-modal-body">
+                    <form id="register-form" method="post" action="{% url 'accounts:register' %}" novalidate>
+                        {% csrf_token %}
+
+                        <div class="alert alert-danger d-none" data-error-for="__all__" role="alert"></div>
+
+                        <div class="mb-3 auth-field-full">
+                            <label class="form-label" for="reg-full-name">Full name</label>
+                            <input class="form-control" id="reg-full-name" name="full_name" type="text"
+                                   autocomplete="name" required>
+                            <div class="text-danger small mt-1" data-error-for="full_name"></div>
+                        </div>
+
+                        <div class="mb-3 auth-field-email">
+                            <label class="form-label" for="reg-email">Email address</label>
+                            <input class="form-control" id="reg-email" name="email" type="email"
+                                   autocomplete="email" required>
+                            <div class="text-danger small mt-1" data-error-for="email"></div>
+                        </div>
+
+                        <div class="mb-3 auth-field-mobile">
+                            <label class="form-label" for="reg-mobile">Mobile number</label>
+                            <input class="form-control" id="reg-mobile" name="mobile" type="tel"
+                                   inputmode="numeric" maxlength="10" autocomplete="tel-national" required>
+                            <div class="text-danger small mt-1" data-error-for="mobile"></div>
+                        </div>
+
+                        <div class="mb-3 auth-field-password">
+                            <label class="form-label" for="reg-password">Password</label>
+                            <input class="form-control" id="reg-password" name="password" type="password"
+                                   autocomplete="new-password" required>
+                            <div class="text-danger small mt-1" data-error-for="password"></div>
+                        </div>
+
+                        <div class="mb-3 auth-field-confirm">
+                            <label class="form-label" for="reg-confirm-password">Confirm password</label>
+                            <input class="form-control" id="reg-confirm-password" name="confirm_password"
+                                   type="password" autocomplete="new-password" required>
+                            <div class="text-danger small mt-1" data-error-for="confirm_password"></div>
+                        </div>
+
+                        <button class="btn btn-accent w-100" type="submit">Create account</button>
+                    </form>
+
+                    <p class="mt-3 mb-0 auth-modal-switch">Already have an account?
+                        <a href="#" data-switch-modal="loginModal">Log in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FORGOT PASSWORD POPUP -->
+    <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+        <div class="modal-header">
+            <div>
+            <h2 class="modal-title fs-5" id="forgotModalLabel">Reset password</h2>
+            <p class="sub mb-0">We will send a code to your registered email and mobile.</p>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+
+            <!-- Step 1: ask for email or mobile -->
+            <form id="forgot-form" method="post" action="{% url 'accounts:forgot_send' %}" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label" for="forgot-identifier">Email or mobile number</label>
+                <input class="form-control" id="forgot-identifier" name="identifier" type="text" required>
+                <div class="text-danger small mt-1" data-error-for="identifier"></div>
+            </div>
+            <button class="btn btn-accent w-100" type="submit">Send code</button>
+            </form>
+
+            <!-- Step 2: code and new password -->
+            <form id="reset-form" class="d-none" method="post" action="{% url 'accounts:forgot_reset' %}" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="identifier">
+            <div class="alert alert-success" id="reset-info"></div>
+            <div class="alert alert-danger d-none" data-error-for="__all__" role="alert"></div>
+
+            <div class="mb-3">
+                <label class="form-label" for="reset-otp">6-digit code</label>
+                <input class="form-control" id="reset-otp" name="otp" type="text" inputmode="numeric"
+                    maxlength="6" autocomplete="one-time-code" required>
+                <div class="text-danger small mt-1" data-error-for="otp"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="reset-password">New password</label>
+                <input class="form-control" id="reset-password" name="password" type="password" autocomplete="new-password" required>
+                <div class="text-danger small mt-1" data-error-for="password"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="reset-confirm">Confirm new password</label>
+                <input class="form-control" id="reset-confirm" name="confirm_password" type="password" autocomplete="new-password" required>
+                <div class="text-danger small mt-1" data-error-for="confirm_password"></div>
+            </div>
+            <button class="btn btn-accent w-100" type="submit">Change password</button>
+            </form>
+
+            <p class="mt-3 mb-0"><a href="#" data-switch-modal="loginModal">Back to log in</a></p>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    {% endif %}
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4 footer-main">
+                <div class="col-12 col-lg-4 footer-contact">
+                    <a class="brand p-0" href="{% url 'website:home' %}">
+                        <i class="bi bi-wrench-adjustable" aria-hidden="true"></i> Vehicle Service Manager
+                    </a>
+                    <p class="footer-address">Chennai, Tamil Nadu<br>Open Monday to Sunday, 9 AM to 6 PM</p>
+                    <div class="footer-contact-links">
+                        <a href="tel:+919000000000"><i class="bi bi-telephone" aria-hidden="true"></i> Call</a>
+                        <a href="mailto:care@vehicleservicemanager.example"><i class="bi bi-envelope" aria-hidden="true"></i> Email</a>
+                    </div>
+                    <div class="footer-social-links" role="group" aria-label="Social media">
+                        <a class="social-icon social-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook homepage">
+                            <i class="bi bi-facebook" aria-hidden="true"></i>
+                        </a>
+                        <a class="social-icon social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram homepage">
+                            <i class="bi bi-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a class="social-icon social-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube homepage">
+                            <i class="bi bi-youtube" aria-hidden="true"></i>
+                        </a>
+                        <a class="social-icon social-x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X homepage">
+                            <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-2 footer-link-column">
+                    <details class="footer-accordion">
+                        <summary><span>Quick links</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+                        <div class="footer-accordion-content">
+                            <a href="{% url 'website:about_us' %}">About us</a>
+                            <a href="{% url 'website:blog' %}">Blog</a>
+                            <a href="{% url 'website:home' %}#faq">FAQs</a>
+                            <a href="{% url 'website:contact_us' %}">Contact</a>
+                        </div>
+                    </details>
+                </div>
+                <div class="col-12 col-lg-3 footer-link-column">
+                    <details class="footer-accordion">
+                        <summary><span>Vehicle services</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+                        <div class="footer-accordion-content">
+                            <a href="{% url 'website:services' %}#car-services">Car service</a>
+                            <a href="{% url 'website:services' %}#bike-services">Bike service</a>
+                            <a href="{% url 'website:services' %}#truck-services">Truck service</a>
+                            <a href="{% url 'website:services' %}#auto-services">Auto rickshaw service</a>
+                        </div>
+                    </details>
+                </div>
+                <div class="col-12 col-lg-3 footer-link-column footer-popular">
+                    <details class="footer-accordion">
+                        <summary><span>Popular services</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+                        <div class="footer-accordion-content footer-popular-links">
+                            <a class="chip-link" href="{% url 'website:services' %}#car-services">Periodic service</a>
+                            <a class="chip-link" href="{% url 'website:services' %}#car-services">AC service</a>
+                            <a class="chip-link" href="{% url 'website:services' %}#bike-services">Oil change</a>
+                            <a class="chip-link" href="{% url 'website:services' %}#bike-services">Brake service</a>
+                            <a class="chip-link" href="{% url 'website:services' %}#truck-services">Battery</a>
+                            <a class="chip-link" href="{% url 'website:services' %}#car-services">Vehicle inspection</a>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <hr>
+            <div class="d-flex flex-wrap justify-content-between small footer-copyright">
+                <span>© 2026 Vehicle Service Manager</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="service-chat" id="service-chat" data-endpoint="{% url 'website:service_assistant' %}">
+        <section class="service-chat-panel" id="service-chat-panel" aria-labelledby="service-chat-title" hidden>
+            <header class="service-chat-header">
+                <div>
+                    <h2 id="service-chat-title">Service assistant</h2>
+                    <p>Quick answers about our services</p>
+                </div>
+                <button class="service-chat-close" type="button" aria-label="Close chat">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="service-chat-messages" id="service-chat-messages" aria-live="polite">
+                <div class="service-chat-message assistant">
+                    Hi! Ask me about services, prices, opening hours, or booking.
+                </div>
+            </div>
+            <div class="service-chat-suggestions" aria-label="Suggested questions">
+                <button type="button" data-chat-prompt="What services are available for cars?">Car services</button>
+                <button type="button" data-chat-prompt="How do I book?">How to book</button>
+                <button type="button" data-chat-prompt="What are your opening hours?">Opening hours</button>
+            </div>
+            <form class="service-chat-form" id="service-chat-form">
+                {% csrf_token %}
+                <label class="visually-hidden" for="service-chat-input">Your message</label>
+                <input id="service-chat-input" name="message" type="text" maxlength="500"
+                       placeholder="Type your question..." autocomplete="off" required>
+                <button type="submit" aria-label="Send message">
+                    <i class="bi bi-send-fill" aria-hidden="true"></i>
+                </button>
+            </form>
+            <p class="service-chat-note">Automated FAQ assistant</p>
+        </section>
+        <button class="service-chat-launcher" type="button" aria-label="Open service assistant"
+                aria-controls="service-chat-panel" aria-expanded="false">
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/script.js' %}?v=7"></script>
+    <script src="{% static 'js/chat.js' %}?v=1"></script>
+    <script src="{% static 'js/footer.js' %}?v=3"></script>
+    
+    {% block scripts %}
+    
+    {% endblock %}
+</body>
+</html>

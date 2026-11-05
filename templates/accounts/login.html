@@ -1,0 +1,26 @@
+<div class="modal" id="login-modal" hidden>
+  <div class="modal-box">
+    <button type="button" data-close-modal>&times;</button>
+    <h3>Log in</h3>
+
+    <div class="alert-success" id="login-alert" hidden></div>   {# registration success message goes here #}
+
+    <form id="login-form" action="{% url 'accounts:login' %}" method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+      <div class="form-error" data-error-for="__all__"></div>   {# "Invalid email/mobile or password" #}
+
+      <input type="text" name="identifier" placeholder="Email or mobile number">
+      <span class="field-error" data-error-for="identifier"></span>
+
+      <input type="password" name="password" placeholder="Password">
+      <span class="field-error" data-error-for="password"></span>
+
+      <button type="submit">Log in</button>
+    </form>
+
+    <a href="#">Forgot password?</a>   {# later #}
+    <p>New here? <a href="#" data-open-modal="register-modal">Create an account</a></p>
+  </div>
+</div>

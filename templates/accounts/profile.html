@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}My profile | Vehicle Service Manager{% endblock %}
+
+{% block hero_content %}
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <p class="contact-eyebrow">My account</p>
+      <h1>Your profile</h1>
+      <p class="lead">Keep your contact details up to date so we can reach you about your bookings.</p>
+    </div>
+  </div>
+{% endblock hero_content %}
+
+{% block content %}
+  <main class="container section customer-profile-page">
+
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <div class="row g-4 customer-profile-layout">
+
+      <!-- Account summary -->
+      <div class="col-md-4">
+        <div class="customer-profile-summary text-center h-100">
+          <div class="customer-profile-avatar" aria-hidden="true">
+            {{ user.full_name|default:user.email|slice:":1"|upper }}
+          </div>
+          <h2 class="h5 mb-1">{{ user.full_name|default:user.email }}</h2>
+          <p class="text-muted small mb-2">{{ user.email }}</p>
+          <p class="customer-profile-member mb-0">Member since {{ user.date_joined|date:"d M Y" }}</p>
+        </div>
+      </div>
+
+      <!-- Edit form -->
+      <div class="col-md-8">
+        <form class="customer-profile-form" method="post" action="{% url 'accounts:profile' %}" novalidate>
+          {% csrf_token %}
+
+          <div class="customer-profile-form-heading">
+            <span class="customer-profile-form-icon" aria-hidden="true"><i class="bi bi-person-lines-fill"></i></span>
+            <div>
+              <h2 class="h4 mb-1">Personal details</h2>
+              <p class="mb-0">Update the details we use to contact you.</p>
+            </div>
+          </div>
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">{{ form.non_field_errors.0 }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label" for="id_full_name">Full name</label>
+            <input class="form-control {% if form.full_name.errors %}is-invalid{% endif %}"
+                   id="id_full_name" name="full_name" type="text" autocomplete="name"
+                   value="{{ form.full_name.value|default_if_none:'' }}" required>
+            {% if form.full_name.errors %}
+              <div class="text-danger small mt-1">{{ form.full_name.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_email">Email address</label>
+            <input class="form-control" id="id_email" type="email" value="{{ user.email }}" disabled>
+            <div class="form-text">Your email is your login ID and cannot be changed here.</div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="id_mobile">Mobile number</label>
+            <input class="form-control {% if form.mobile.errors %}is-invalid{% endif %}"
+                   id="id_mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10"
+                   value="{{ form.mobile.value|default_if_none:'' }}" required>
+            {% if form.mobile.errors %}
+              <div class="text-danger small mt-1">{{ form.mobile.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="{{ form.city.id_for_label }}">City</label>
+            {{ form.city }}
+            {% if form.city.errors %}
+              <div class="text-danger small mt-1">{{ form.city.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-accent">Save changes</button>
+        </form>
+      </div>
+    </div>
+  </main>
+{% endblock %}

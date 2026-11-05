@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block hero_content %}
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <p class="contact-eyebrow">Vehicle care made simple</p>
+      <h1>Service and repair for every vehicle you own</h1>
+      <p class="lead">Find trusted maintenance and repair options for cars, bikes, trucks and auto rickshaws. Explore services, see starting prices and arrange a convenient booking.</p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-accent btn-lg" href="{% url 'website:services' %}">Explore services</a>
+
+        {% if user.is_authenticated %}
+          <a class="btn btn-outline-light btn-lg" href="{% url 'website:booking' %}">Book a service</a>
+        {% else %}
+          <button type="button" class="btn btn-outline-light btn-lg"
+                  data-bs-toggle="modal" data-bs-target="#loginModal"
+                  data-login-next="{% url 'website:booking' %}">Book a service</button>
+        {% endif %}
+      </div>
+
+      <div class="d-flex flex-wrap gap-4 mt-4 hero-proof">
+        <div>
+          {% if average_rating %}
+            <b>{{ average_rating }} / 5</b>
+            <span>customer rating</span>
+          {% else %}
+            <b>New</b><span>no customer ratings yet</span>
+          {% endif %}
+        </div>
+        <div><b>Free</b><span>pickup and drop</span></div>
+        <div><b>30 days</b><span>service warranty</span></div>
+      </div>
+    </div>
+  </div>
+{% endblock hero_content %}
+
+{% block content %}
+  <main>
+    <!-- VEHICLE TYPES -->
+    <section id="vehicle-types" class="container section" aria-labelledby="vehicle-types-heading">
+      <h2 id="vehicle-types-heading">Service options for your vehicle</h2>
+      <p class="sub">Choose a vehicle type to browse its maintenance, repair and inspection services.</p>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <article class="vehicle-service-card h-100">
+            <span class="vehicle-service-icon"><i class="bi bi-car-front" aria-hidden="true"></i></span>
+            <h3>Car servicing</h3>
+            <p>Periodic service, AC care, repairs, tyres and more.</p>
+            <a href="{% url 'website:services' %}#car-services"><span>Explore car services</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="vehicle-service-card h-100">
+            <span class="vehicle-service-icon"><i class="bi bi-bicycle" aria-hidden="true"></i></span>
+            <h3>Bike servicing</h3>
+            <p>Oil changes, brakes, tyres, diagnostics and routine care.</p>
+            <a href="{% url 'website:services' %}#bike-services"><span>Explore bike services</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="vehicle-service-card h-100">
+            <span class="vehicle-service-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+            <h3>Truck servicing</h3>
+            <p>Maintenance, inspections, breakdown help and repairs.</p>
+            <a href="{% url 'website:services' %}#truck-services"><span>Explore truck services</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="vehicle-service-card h-100">
+            <span class="vehicle-service-icon"><i class="bi bi-taxi-front" aria-hidden="true"></i></span>
+            <h3>Auto rickshaw servicing</h3>
+            <p>Routine servicing, engine tune-ups, brakes and more.</p>
+            <a href="{% url 'website:services' %}#auto-services"><span>Explore auto services</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="band">
+      <div class="container section">
+        <h2>Popular service packages</h2>
+        <p class="sub">A few common starting options. Parts and additional work are quoted separately after inspection and your approval.</p>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <article class="pkg h-100">
+              <span class="chip">Car</span>
+              <h3>Basic service</h3>
+              <p>Routine oil and filter service with a vehicle check.</p>
+              <div class="d-flex justify-content-end align-items-center mt-auto">
+                <a class="btn btn-sm btn-primary" href="{% url 'website:services' %}#car-services">Details</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="pkg h-100">
+              <span class="chip">Car</span>
+              <h3>Standard service</h3>
+              <p>Basic service plus additional checks and fluid top-up.</p>
+              <div class="d-flex justify-content-end align-items-center mt-auto">
+                <a class="btn btn-sm btn-primary" href="{% url 'website:services' %}#car-services">Details</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="pkg h-100">
+              <span class="chip">Bike</span>
+              <h3>Basic service</h3>
+              <p>Routine oil service, chain care and vehicle check.</p>
+              <div class="d-flex justify-content-end align-items-center mt-auto">
+                <a class="btn btn-sm btn-primary" href="{% url 'website:services' %}#bike-services">Details</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="pkg h-100">
+              <span class="chip">Fleet</span>
+              <h3>Truck basic service</h3>
+              <p>Scheduled maintenance for commercial vehicles.</p>
+              <div class="d-flex justify-content-end align-items-center mt-auto">
+                <a class="btn btn-sm btn-primary" href="{% url 'website:services' %}#truck-services">Details</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <a class="service-catalog-link mt-4" href="{% url 'website:services' %}">
+          <span>See all services and prices</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="container section">
+      <h2>How it works</h2>
+      <p class="sub">A simple process from choosing a service to getting your vehicle back.</p>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <article class="step h-100"><span class="num">1</span><i class="bi bi-list-check" aria-hidden="true"></i>
+            <h3>Choose a service</h3><p>Browse options for your vehicle and tell us what it needs.</p></article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="step h-100"><span class="num">2</span><i class="bi bi-calendar-check" aria-hidden="true"></i>
+            <h3>Arrange a booking</h3><p>Contact our team to confirm the service and a convenient time.</p></article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="step h-100"><span class="num">3</span><i class="bi bi-truck" aria-hidden="true"></i>
+            <h3>Pickup and inspection</h3><p>We arrange pickup and inspect your vehicle before confirming work.</p></article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="step h-100"><span class="num">4</span><i class="bi bi-check2-circle" aria-hidden="true"></i>
+            <h3>Approve and collect</h3><p>Review the estimate, approve repairs and receive your serviced vehicle.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="Our service statistics">
+      <div class="container">
+        <div class="row text-center g-3">
+          <div class="col-6 col-md-3"><b>{{ customers_served }}</b>Customers served</div>
+          <div class="col-6 col-md-3"><b>{{ services_completed }}</b>Services completed</div>
+          <div class="col-6 col-md-3">
+            <b>{% if average_rating %}{{ average_rating }}{% else %}—{% endif %}</b>
+            Average rating
+          </div>
+          <div class="col-6 col-md-3"><b>{{ available_services }}</b>Available services</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="review-section band">
+      <div class="container section">
+        <h2>What our customers say</h2>
+        <p class="sub">Ratings and comments shared by customers after completed services.</p>
+        <div class="row g-3">
+          {% for feedback in recent_feedback %}
+            <div class="col-md-6 col-lg-4">
+              <figure class="review h-100">
+                <div class="stars" aria-label="{{ feedback.rating }} out of 5 stars">
+                  {% for star in "12345" %}
+                    {% if forloop.counter <= feedback.rating %}★{% else %}☆{% endif %}
+                  {% endfor %}
+                </div>
+                <h3>{{ feedback.booking.service.name }}</h3>
+                <blockquote>
+                  {% if feedback.comment %}{{ feedback.comment }}{% else %}Rated {{ feedback.rating }} out of 5 after this service.{% endif %}
+                </blockquote>
+                <figcaption><b>Verified customer</b></figcaption>
+              </figure>
+            </div>
+          {% empty %}
+            <div class="col-12">
+              <p class="text-muted">No customer ratings yet. Completed service reviews will appear here.</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="band">
+      <div class="container section" style="max-width:860px">
+        <h2>Common questions</h2>
+        <div class="accordion mt-3">
+          <details class="accordion-item">
+            <summary class="accordion-button">How do I book a service?</summary>
+            <div class="accordion-body">Browse the services and contact our service team to confirm a convenient appointment.</div>
+          </details>
+          <details class="accordion-item">
+            <summary class="accordion-button">Is pickup and drop really free?</summary>
+            <div class="accordion-body">Pickup and drop are free for service bookings within our supported service area.</div>
+          </details>
+          <details class="accordion-item">
+            <summary class="accordion-button">Are the prices final?</summary>
+            <div class="accordion-body">Prices shown are starting estimates. We inspect your vehicle and get your approval before carrying out additional work or fitting parts.</div>
+          </details>
+          <details class="accordion-item">
+            <summary class="accordion-button">Do you provide a service warranty?</summary>
+            <div class="accordion-body">Services include a 30-day warranty. The service advisor can explain the coverage for your specific repair.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section id="callback" class="container section">
+      <div class="cta">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h2>Ready to book your next service?</h2>
+            <p class="mb-0">Browse the full catalogue or get in touch with our service team.</p>
+          </div>
+          <div class="col-lg-5 d-flex flex-wrap gap-2">
+            {% if user.is_authenticated %}
+              <a class="btn btn-accent" href="{% url 'website:booking' %}">Book a service</a>
+            {% else %}
+              <button type="button" class="btn btn-accent"
+                      data-bs-toggle="modal" data-bs-target="#loginModal"
+                      data-login-next="{% url 'website:booking' %}">Book a service</button>
+            {% endif %}
+            <a class="btn btn-outline-light" href="{% url 'website:services' %}">View services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

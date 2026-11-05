@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Book a service | Vehicle Service Manager{% endblock %}
+
+{% block hero_content %}
+  <div class="row align-items-center g-4 booking-hero-layout">
+    <div class="col-lg-7">
+      <p class="contact-eyebrow">Book a service</p>
+      <h1>Let’s get your vehicle taken care of.</h1>
+      <p class="lead">Choose a service, tell us about your vehicle, and select a time that works for you.</p>
+      <div class="booking-hero-points">
+        <span><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Clear starting prices</span>
+        <span><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Free pickup available</span>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <aside class="booking-hero-card" aria-label="Booking steps">
+        <span class="booking-hero-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+        <div>
+          <strong>Easy booking, three simple steps</strong>
+          <p>Vehicle details <i class="bi bi-arrow-right" aria-hidden="true"></i> Choose a time <i class="bi bi-arrow-right" aria-hidden="true"></i> We’ll confirm</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+{% endblock hero_content %}
+
+{% block content %}
+  <main class="container section booking-page">
+
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    {% if form.errors %}
+      <div class="alert alert-danger" role="alert">Please correct the errors below.</div>
+    {% endif %}
+
+    <div class="booking-layout">
+
+      <!-- BOOKING FORM -->
+      <div class="booking-form-column">
+        <form method="post" action="{% url 'website:booking' %}" id="booking-form" novalidate>
+          {% csrf_token %}
+
+          <section class="booking-form-section" aria-labelledby="booking-vehicle-heading">
+          <div class="booking-step-heading">
+            <span>01</span>
+            <div><h2 id="booking-vehicle-heading">Vehicle and service</h2><p>Tell us what you’d like us to look after.</p></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.vehicle_type.id_for_label }}">Vehicle type</label>
+            {{ form.vehicle_type }}
+            {% if form.vehicle_type.errors %}<div class="text-danger small mt-1">{{ form.vehicle_type.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.service.id_for_label }}">Service</label>
+            {{ form.service }}
+            {% if form.service.errors %}<div class="text-danger small mt-1">{{ form.service.errors.0 }}</div>{% endif %}
+            <div class="form-text" id="service-info"></div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="{{ form.vehicle_number.id_for_label }}">Vehicle number</label>
+              {{ form.vehicle_number }}
+              {% if form.vehicle_number.errors %}<div class="text-danger small mt-1">{{ form.vehicle_number.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="{{ form.vehicle_model.id_for_label }}">Brand and model</label>
+              {{ form.vehicle_model }}
+              {% if form.vehicle_model.errors %}<div class="text-danger small mt-1">{{ form.vehicle_model.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+          </section>
+
+          <section class="booking-form-section" aria-labelledby="booking-schedule-heading">
+          <div class="booking-step-heading">
+            <span>02</span>
+            <div><h2 id="booking-schedule-heading">Choose a date and time</h2><p>Pick a slot that suits your schedule.</p></div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="{{ form.service_date.id_for_label }}">Preferred date</label>
+              {{ form.service_date }}
+              {% if form.service_date.errors %}<div class="text-danger small mt-1">{{ form.service_date.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="{{ form.time_slot.id_for_label }}">Time slot</label>
+              {{ form.time_slot }}
+              {% if form.time_slot.errors %}<div class="text-danger small mt-1">{{ form.time_slot.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.city.id_for_label }}">City</label>
+            {{ form.city }}
+            {% if form.city.errors %}<div class="text-danger small mt-1">{{ form.city.errors.0 }}</div>{% endif %}
+          </div>
+          </section>
+
+          <section class="booking-form-section booking-form-section-last" aria-labelledby="booking-pickup-heading">
+          <div class="booking-step-heading">
+            <span>03</span>
+            <div><h2 id="booking-pickup-heading">Pickup and notes</h2><p>Add pickup details or anything we should know.</p></div>
+          </div>
+
+          <div class="form-check booking-pickup-check mb-3">
+            {{ form.pickup_required }}
+            <label class="form-check-label" for="{{ form.pickup_required.id_for_label }}">
+              <strong>I need free pickup and drop</strong>
+              <small>We’ll collect your vehicle from your address.</small>
+            </label>
+          </div>
+
+          <div class="mb-3 d-none" id="pickup-box">
+            <label class="form-label" for="{{ form.pickup_address.id_for_label }}">Pickup address</label>
+            {{ form.pickup_address }}
+            {% if form.pickup_address.errors %}<div class="text-danger small mt-1">{{ form.pickup_address.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="{{ form.notes.id_for_label }}">Notes (optional)</label>
+            {{ form.notes }}
+            <div class="form-text">Tell us about any problem, noise or warning light.</div>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-lg booking-submit">
+            Confirm booking <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </button>
+          </section>
+        </form>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <aside class="booking-sidebar">
+        <div class="booking-summary-card">
+          <span class="booking-summary-kicker"><i class="bi bi-receipt" aria-hidden="true"></i> Your selection</span>
+          <h2>Booking summary</h2>
+          <div class="booking-summary-row"><span>Service</span><strong id="sum-service">Not selected</strong></div>
+          <div class="booking-summary-row"><span>Starting price</span><strong id="sum-price">-</strong></div>
+          <div class="booking-summary-row"><span>Approx. time</span><strong id="sum-hours">-</strong></div>
+          <p class="booking-summary-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Parts and extra work are quoted after inspection and need your approval.</p>
+        </div>
+
+        <div class="booking-recent-card">
+          <span class="booking-summary-kicker"><i class="bi bi-clock-history" aria-hidden="true"></i> Your activity</span>
+          <h2>Your recent bookings</h2>
+          {% for b in recent_bookings %}
+            <div class="booking-recent-item">
+              <b>{{ b.service.name }}</b>
+              <span>{{ b.service.vehicle_type }} · {{ b.vehicle_number }}</span>
+              {% if b.city %}<span>{{ b.city }}</span>{% endif %}
+              <span>{{ b.service_date|date:"d M Y" }}</span>
+              <span class="badge text-bg-secondary">{{ b.get_status_display }}</span>
+            </div>
+          {% empty %}
+            <p class="booking-empty">Your bookings will appear here after you make one.</p>
+          {% endfor %}
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  {# service data for the script below #}
+  {{ service_map|json_script:"service-map" }}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const services = JSON.parse(document.getElementById('service-map').textContent);
+
+  const typeSelect = document.getElementById('{{ form.vehicle_type.id_for_label }}');
+  const serviceSelect = document.getElementById('{{ form.service.id_for_label }}');
+  const pickupCheck = document.getElementById('{{ form.pickup_required.id_for_label }}');
+  const pickupBox = document.getElementById('pickup-box');
+  const info = document.getElementById('service-info');
+  const sumService = document.getElementById('sum-service');
+  const sumPrice = document.getElementById('sum-price');
+  const sumHours = document.getElementById('sum-hours');
+
+  // keep every option so we can rebuild the list for each vehicle type
+  const allOptions = Array.from(serviceSelect.options)
+    .filter(o => o.value !== '')
+    .map(o => ({ value: o.value, text: o.text }));
+
+  function fillServices(selectedValue) {
+    serviceSelect.innerHTML = '<option value="">Select a service</option>';
+    allOptions.forEach(opt => {
+      const s = services[opt.value];
+      if (s && String(s.type) === typeSelect.value) {
+        const o = new Option(s.name, opt.value);
+        if (opt.value === String(selectedValue)) o.selected = true;
+        serviceSelect.add(o);
+      }
+    });
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const s = services[serviceSelect.value];
+    if (s) {
+      sumService.textContent = s.name;
+      sumPrice.textContent = '₹' + Number(s.price).toLocaleString('en-IN');
+      sumHours.textContent = s.hours + (s.hours === 1 ? ' hour' : ' hours');
+      info.textContent = 'Starting from ₹' + Number(s.price).toLocaleString('en-IN');
+    } else {
+      sumService.textContent = 'Not selected';
+      sumPrice.textContent = '-';
+      sumHours.textContent = '-';
+      info.textContent = typeSelect.value ? '' : 'Select a vehicle type first.';
+    }
+  }
+
+  function togglePickup() {
+    pickupBox.classList.toggle('d-none', !pickupCheck.checked);
+  }
+
+  typeSelect.addEventListener('change', () => fillServices(''));
+  serviceSelect.addEventListener('change', updateSummary);
+  pickupCheck.addEventListener('change', togglePickup);
+
+  // page load: keep the chosen service (after an error, or from /booking/?service=3)
+  const current = serviceSelect.value;
+  if (current && services[current] && !typeSelect.value) {
+    typeSelect.value = services[current].type;          // pick the type from the service
+  }
+  fillServices(current);
+  togglePickup();
+});
+</script>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="account-register-page">
+  <div class="account-register-art">
+    <a class="account-register-brand" href="{% url 'website:home' %}">
+      <i class="bi bi-wrench-adjustable" aria-hidden="true"></i> Vehicle Service Manager
+    </a>
+    <div class="account-register-pitch">
+      <span class="auth-eyebrow">YOUR VEHICLE CARE, IN ONE PLACE</span>
+      <h1>Service made simple.</h1>
+      <p>Create an account to book trusted services and keep all your vehicle updates together.</p>
+      <ul>
+        <li><i class="bi bi-calendar2-check" aria-hidden="true"></i> Book a service in a few steps</li>
+        <li><i class="bi bi-clock-history" aria-hidden="true"></i> Keep track of your bookings</li>
+        <li><i class="bi bi-shield-check" aria-hidden="true"></i> Stay up to date at every stage</li>
+      </ul>
+    </div>
+    <span class="account-register-art-mark" aria-hidden="true"><i class="bi bi-gear-wide-connected"></i></span>
+  </div>
+  <div class="account-register-main">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+      <div class="card account-register-card">
+        <div class="card-body">
+          <div class="account-register-mobile-brand">
+            <a class="account-register-brand" href="{% url 'website:home' %}">
+              <i class="bi bi-wrench-adjustable" aria-hidden="true"></i> Vehicle Service Manager
+            </a>
+          </div>
+          <span class="auth-eyebrow">GET STARTED</span>
+          <h2 class="mb-2">Create your account</h2>
+          <p class="text-muted mb-4">Book services and keep your vehicle care organized.</p>
+
+          <form id="register-form" class="auth-register-form" method="post" action="{% url 'accounts:register' %}" novalidate>
+            {% csrf_token %}
+
+            <div class="alert alert-danger d-none" data-error-for="__all__" role="alert"></div>
+
+            <div class="mb-3 auth-field-full">
+              <label class="form-label" for="reg-full-name">Full name</label>
+              <input class="form-control" id="reg-full-name" name="full_name" type="text" autocomplete="name" required>
+              <div class="text-danger small mt-1" data-error-for="full_name"></div>
+            </div>
+
+            <div class="mb-3 auth-field-email">
+              <label class="form-label" for="reg-email">Email address</label>
+              <input class="form-control" id="reg-email" name="email" type="email" autocomplete="email" required>
+              <div class="text-danger small mt-1" data-error-for="email"></div>
+            </div>
+
+            <div class="mb-3 auth-field-mobile">
+              <label class="form-label" for="reg-mobile">Mobile number</label>
+              <input class="form-control" id="reg-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="numeric" required>
+              <div class="text-danger small mt-1" data-error-for="mobile"></div>
+            </div>
+
+            <div class="mb-3 auth-field-password">
+              <label class="form-label" for="reg-password">Password</label>
+              <input class="form-control" id="reg-password" name="password" type="password" autocomplete="new-password" required>
+              <div class="text-danger small mt-1" data-error-for="password"></div>
+            </div>
+
+            <div class="mb-3 auth-field-confirm">
+              <label class="form-label" for="reg-confirm-password">Confirm password</label>
+              <input class="form-control" id="reg-confirm-password" name="confirm_password" type="password" autocomplete="new-password" required>
+              <div class="text-danger small mt-1" data-error-for="confirm_password"></div>
+            </div>
+
+            <button class="btn btn-accent w-100" type="submit">Create account</button>
+          </form>
+
+          <p class="mt-3 mb-0 text-center auth-modal-switch">
+            Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+{% endblock %}

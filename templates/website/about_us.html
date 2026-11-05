@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block hero_content %}
+
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <p class="text-uppercase small mb-2">About Service Manager</p>
+            <h1>Vehicle care, made easier</h1>
+            <p class="lead">We help make vehicle servicing more convenient, with a range of services for cars, bikes, trucks and auto rickshaws. Choose a service, arrange pickup, and get updates while your vehicle is being cared for.</p>
+            <a class="btn btn-accent btn-lg" href="{% url 'website:services' %}">Explore our services</a>
+          </div>
+        </div>
+
+{% endblock hero_content %}
+
+
+{% block content %}
+
+    <main>
+      <section class="container section" aria-labelledby="about-heading">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <h2 id="about-heading">A simpler way to service your vehicle</h2>
+            <p class="sub">Vehicle maintenance can take time and planning. Service Manager brings service options, starting prices and booking information together so you can make an informed choice.</p>
+            <p>From routine maintenance to repairs, our service catalogue covers multiple vehicle types. Our team can help you understand the work required and confirm the final price after inspection.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="box p-4">
+              <h2 class="h4">What you can expect</h2>
+              <ul class="mb-0">
+                <li>Service options for cars, bikes, trucks and auto rickshaws</li>
+                <li>Clear starting prices before you book</li>
+                <li>Pickup and drop options for your convenience</li>
+                <li>A 30-day service warranty, subject to the service provided</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <section id="how" class="container section">
+      <h2>How it works</h2>
+      <p class="sub">Four steps, no waiting at the workshop.</p>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3"><article class="step h-100"><span class="num">1</span><i class="bi bi-list-check" aria-hidden="true"></i><h3>Pick a service</h3><p>Choose from the catalogue or tell us about the problem.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="step h-100"><span class="num">2</span><i class="bi bi-truck" aria-hidden="true"></i><h3>Schedule free pickup</h3><p>Select a slot and we collect the vehicle from your address.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="step h-100"><span class="num">3</span><i class="bi bi-geo-alt" aria-hidden="true"></i><h3>Track your service</h3><p>See updates from vehicle received to service complete.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="step h-100"><span class="num">4</span><i class="bi bi-gift" aria-hidden="true"></i><h3>Refer and earn</h3><p>Share your code. You and your friend each get ₹500.</p></article></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Our service statistics">
+      <div class="container"><div class="row text-center g-3">
+        <div class="col-6 col-md-3"><b>{{ customers_served }}</b>Customers served</div>
+        <div class="col-6 col-md-3"><b>{{ services_completed }}</b>Services completed</div>
+        <div class="col-6 col-md-3">
+          <b>{% if average_rating %}{{ average_rating }}{% else %}—{% endif %}</b>
+          Average rating
+        </div>
+        <div class="col-6 col-md-3"><b>{{ available_services }}</b>Available services</div>
+      </div></div>
+    </section>
+
+      <section class="container section text-center" aria-labelledby="about-cta-heading">
+        <h2 id="about-cta-heading">Ready to get started?</h2>
+        <p class="sub mx-auto">Browse available services or book a pickup for your vehicle.</p>
+        <a class="btn btn-accent me-2 about-cta-button" href="{% url 'website:services' %}">View services</a>
+        <a class="btn btn-outline-primary about-cta-button about-booking-button" href="{% url 'website:booking' %}">
+          Book a service <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </section>
+    </main>
+
+{% endblock %}
