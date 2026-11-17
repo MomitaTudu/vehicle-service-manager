@@ -10,3 +10,11 @@ Vehicle Service Manager is a Django web application for customers to explore veh
 - **Customer Feedback:** Submit a rating and review after service completion.
 - **Warranty Support:** Submit and track claims within the 30-day warranty period.
 - **Staff Administration:** Manage services, bookings, payments, feedback, and warranty claims through Django Admin.
+
+## Technology Stack
+
+- **Backend:** Python and Django
+- **Database:** MySQL with the Django ORM
+- **Frontend:** Django Templates, HTML, CSS, and JavaScript
+- **UI Framework:** Bootstrap and Bootstrap Icons
+- **Configuration:** Environment variables loaded with `python-dotenv`
